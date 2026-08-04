@@ -1,196 +1,373 @@
-
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sol — Portfólio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,300;0,600;1,300;1,400&family=Work+Sans:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=EB+Garamond:ital,wght@0,400;0,500;1,400;1,500&display=swap');
-
-  .manifesto-wrap {
-    font-family: 'EB Garamond', serif;
-    background: #0f0e0c;
-    color: #d4c9b0;
-    max-width: 620px;
-    margin: 0 auto;
-    padding: 3rem 2rem;
-    line-height: 1.9;
-    border-radius: 4px;
+  :root{
+    --breu:#14110f;
+    --terra:#241d16;
+    --terra-2:#2f271d;
+    --cobre:#b5652e;
+    --ouro:#c9a227;
+    --osso:#ede6d6;
+    --osso-dim:#c9c0ac;
+    --brasa:#8c3b2e;
   }
 
-  .sol-glyph {
-    text-align: center;
-    margin-bottom: 2rem;
-    color: #a08c6e;
+  *{ box-sizing:border-box; }
+
+  html{ scroll-behavior:smooth; }
+
+  body{
+    margin:0;
+    background:var(--terra);
+    color:var(--osso);
+    font-family:'Work Sans', sans-serif;
+    font-weight:300;
+    line-height:1.6;
+    transition:background-color 1.2s ease;
   }
 
-  .manifesto-title {
-    font-family: 'Cinzel', serif;
-    font-size: 13px;
-    font-weight: 600;
-    letter-spacing: 0.25em;
-    text-align: center;
-    color: #6e6252;
-    text-transform: uppercase;
-    margin-bottom: 0.5rem;
+  ::selection{ background:var(--ouro); color:var(--breu); }
+
+  h1,h2,h3,.display{
+    font-family:'Spectral', serif;
+    font-weight:600;
+    letter-spacing:0.01em;
   }
 
-  .manifesto-subtitle {
-    font-family: 'EB Garamond', serif;
-    font-size: 28px;
-    font-weight: 400;
-    font-style: italic;
-    text-align: center;
-    color: #e8dcc8;
-    margin-bottom: 3rem;
-    line-height: 1.3;
+  .eyebrow{
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.7rem;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    color:var(--ouro);
   }
 
-  .divider {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-    margin: 2rem 0;
-    opacity: 0.2;
+  a{ color:var(--osso); }
+
+  /* ---- arco solar fixo ---- */
+  #arco-wrap{
+    position:fixed;
+    top:0; left:0; width:100%;
+    height:64px;
+    pointer-events:none;
+    z-index:50;
+    mix-blend-mode:screen;
+  }
+  #arco-wrap svg{ width:100%; height:100%; display:block; }
+  #trilha{ fill:none; stroke:rgba(237,230,214,0.12); stroke-width:1; }
+  #sol-disco{ fill:var(--ouro); filter:drop-shadow(0 0 6px var(--ouro)); }
+
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior:auto; }
+    body{ transition:none; }
   }
 
-  .divider-line {
-    flex: 1;
-    height: 0.5px;
-    background: #d4c9b0;
+  section, header, footer{
+    padding:min(14vw,120px) 8vw;
+    position:relative;
   }
 
-  .divider-dot {
-    width: 4px;
-    height: 4px;
-    border-radius: 50%;
-    background: #d4c9b0;
+  .marco{ max-width:760px; margin:0 auto; }
+  .marco-largo{ max-width:1080px; margin:0 auto; }
+
+  /* ---- / hero ---- */
+  #aurora{
+    min-height:92vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    background:radial-gradient(ellipse at 30% 20%, rgba(201,162,39,0.10), transparent 60%);
+  }
+  #aurora .nome{
+    font-size:clamp(3.5rem, 13vw, 8.5rem);
+    line-height:0.9;
+    margin:0.3em 0 0.1em;
+    background:linear-gradient(120deg, var(--osso) 30%, var(--ouro) 60%, var(--cobre));
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+  }
+  #aurora .tese{
+    font-style:italic;
+    font-weight:300;
+    font-size:clamp(1.05rem,2.4vw,1.4rem);
+    color:var(--osso-dim);
+    max-width:34ch;
+    margin-top:0.5em;
+    border-left:2px solid var(--cobre);
+    padding-left:1em;
+  }
+  #aurora .sub{
+    margin-top:2.5em;
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.78rem;
+    color:var(--osso-dim);
+    letter-spacing:0.03em;
   }
 
-  .manifesto-section {
-    margin-bottom: 2rem;
+  /* ---- Sobre ---- */
+  #sobre{ background:var(--terra-2); }
+  #sobre p{ color:var(--osso-dim); font-size:1.05rem; }
+  #sobre .fases{
+    display:flex; gap:2em; margin-top:2.5em; flex-wrap:wrap;
+    font-family:'JetBrains Mono', monospace; font-size:0.75rem; color:var(--osso-dim);
+  }
+  #sobre .fases span b{ color:var(--ouro); display:block; font-size:0.95rem; margin-bottom:0.3em; }
+
+  /* ---- Trabalhos  ---- */
+  #pleno{ background:var(--terra); }
+  #pleno h2{ font-size:clamp(1.8rem,4vw,2.6rem); margin-bottom:0.2em; }
+  #pleno > .marco-largo > p.legenda{ color:var(--osso-dim); max-width:52ch; margin-top:0; }
+
+  .peca{
+    display:grid;
+    grid-template-columns:1fr 1.3fr;
+    gap:3em;
+    margin-top:4.5em;
+    padding-top:3em;
+    border-top:1px solid rgba(237,230,214,0.14);
+    align-items:start;
+  }
+  .peca:first-of-type{ margin-top:3.5em; }
+  @media (max-width:760px){ .peca{ grid-template-columns:1fr; gap:1.5em; } }
+
+  .peca .foto-placeholder{
+    aspect-ratio:3/4;
+    border:1px dashed rgba(237,230,214,0.3);
+    display:flex; align-items:center; justify-content:center;
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.72rem; color:var(--osso-dim);
+    letter-spacing:0.05em;
+    background:linear-gradient(160deg, rgba(181,101,46,0.08), transparent);
+    text-align:center; padding:1em;
   }
 
-  .section-label {
-    font-family: 'Cinzel', serif;
-    font-size: 10px;
-    letter-spacing: 0.3em;
-    color: #5a5040;
-    text-transform: uppercase;
-    margin-bottom: 0.75rem;
-  }
+  .peca .titulo{ font-size:clamp(1.5rem,3vw,2.1rem); margin:0 0 0.15em; }
+  .peca .autor{ color:var(--cobre); font-style:italic; margin:0 0 1.2em; font-family:'Spectral',serif; }
 
-  .manifesto-body {
-    font-size: 18px;
-    color: #d4c9b0;
-    margin: 0 0 1.2em;
+  .peca dl{
+    display:grid;
+    grid-template-columns:auto 1fr;
+    gap:0.4em 1.2em;
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.82rem;
+    color:var(--osso-dim);
   }
+  .peca dt{ color:var(--ouro); }
+  .peca dd{ margin:0; }
 
-  .manifesto-body em {
-    font-style: italic;
-    color: #e8dcc8;
+  /* ---- Outros trabalhos ---- */
+  #outros{ background:var(--terra-2); }
+  .grade-outros{
+    display:grid;
+    grid-template-columns:repeat(auto-fill, minmax(220px,1fr));
+    gap:1.2em;
+    margin-top:2.5em;
   }
-
-  .pullquote {
-    border-left: 1.5px solid #3a3228;
-    padding-left: 1.5rem;
-    margin: 2rem 0;
-    font-size: 20px;
-    font-style: italic;
-    color: #8a7d6a;
-    line-height: 1.6;
+  .card-outro{
+    border:1px solid rgba(237,230,214,0.14);
+    padding:1.4em;
+    font-size:0.9rem;
+    color:var(--osso-dim);
   }
+  .card-outro .eyebrow{ display:block; margin-bottom:0.6em; }
 
-  .manifesto-footer {
-    font-family: 'Cinzel', serif;
-    font-size: 11px;
-    letter-spacing: 0.2em;
-    color: #3a3228;
-    text-align: center;
-    margin-top: 3rem;
-    text-transform: uppercase;
+  .link-arquivo{
+    margin-top:3em;
+    display:inline-flex;
+    align-items:center;
+    gap:0.6em;
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.85rem;
+    color:var(--osso);
+    text-decoration:none;
+    border-bottom:1px solid var(--cobre);
+    padding-bottom:0.2em;
+  }
+  .link-arquivo:hover{ color:var(--ouro); border-color:var(--ouro); }
+
+  /* ----  contato (footer, transição pra Noite) ---- */
+  #poente{
+    background:linear-gradient(180deg, var(--terra) 0%, var(--breu) 100%);
+    text-align:center;
+    min-height:60vh;
+    display:flex; flex-direction:column; justify-content:center;
+    align-items:center;
+  }
+  #poente .tese{ font-style:italic; color:var(--osso-dim); max-width:30ch; }
+  #poente .contato{
+    margin-top:2em;
+    display:flex; gap:2em; flex-wrap:wrap; justify-content:center;
+    font-family:'JetBrains Mono', monospace; font-size:0.85rem;
+  }
+  #poente small{
+    display:block; margin-top:4em; color:rgba(237,230,214,0.35); font-size:0.7rem;
+    font-family:'JetBrains Mono', monospace;
   }
 </style>
+</head>
+<body>
 
-<div class="manifesto-wrap">
-  <h2 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);">Manifesto do cenário de RPG: O Diário do Sol</h2>
-
-  <div class="sol-glyph">
-    <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <circle cx="24" cy="24" r="8" stroke="currentColor" stroke-width="1"/>
-      <line x1="24" y1="4" x2="24" y2="12" stroke="currentColor" stroke-width="1"/>
-      <line x1="24" y1="36" x2="24" y2="44" stroke="currentColor" stroke-width="1"/>
-      <line x1="4" y1="24" x2="12" y2="24" stroke="currentColor" stroke-width="1"/>
-      <line x1="36" y1="24" x2="44" y2="24" stroke="currentColor" stroke-width="1"/>
-      <line x1="9.37" y1="9.37" x2="15.09" y2="15.09" stroke="currentColor" stroke-width="1"/>
-      <line x1="32.91" y1="32.91" x2="38.63" y2="38.63" stroke="currentColor" stroke-width="1"/>
-      <line x1="38.63" y1="9.37" x2="32.91" y2="15.09" stroke="currentColor" stroke-width="1"/>
-      <line x1="15.09" y1="32.91" x2="9.37" y2="38.63" stroke="currentColor" stroke-width="1"/>
-    </svg>
-  </div>
-
-  <p class="manifesto-title">Documento de Criação</p>
-  <p class="manifesto-subtitle">O Diário do Sol</p>
-
-  <div class="divider"><div class="divider-line"></div><div class="divider-dot"></div><div class="divider-line"></div></div>
-
-  <div class="manifesto-section">
-    <p class="section-label">I — O Mundo</p>
-    <p class="manifesto-body">Muito tempo se passou. O suficiente para que tudo que construímos se tornasse lenda — Atlântida, Babel, Tróia. Nossa civilização não foi destruída de uma vez; ela foi esquecida aos poucos, como se esquece um sonho ao acordar.</p>
-    <p class="manifesto-body">O que restou foi reinterpretado. As máquinas que não pararam de funcionar tornaram-se relíquias sagradas. Os princípios que as faziam operar viraram rituais. A ciência tornou-se cosmologia. A tecnologia, magia — e nem por isso menos real.</p>
-  </div>
-
-  <div class="pullquote">
-    "Qualquer tecnologia suficientemente avançada é indistinguível da magia." — e nenhuma época, incluindo a nossa, compreendeu tudo aquilo que usava.
-  </div>
-
-  <div class="manifesto-section">
-    <p class="section-label">II — A Máquina Invisível</p>
-    <p class="manifesto-body">O mundo é conectado — mais do que o nosso. Uma rede de sonhos e projeções tece os continentes. Informações viajam enquanto os corpos dormem. E, nessa rede, alguém escolhe o que flui e o que afunda.</p>
-    <p class="manifesto-body">Não há um vilão com trono e coroa. Há um sistema — como o Demiurgo dos gnósticos, como a Roda do Samsara — que se alimenta de tudo: da fome, do medo, da esperança e até da resistência. Mas existem rostos nessa sombra. Os Arcontes conhecem as regras do jogo e apostam para que ele nunca mude.</p>
-  </div>
-
-  <div class="divider"><div class="divider-line"></div><div class="divider-dot"></div><div class="divider-line"></div></div>
-
-  <div class="manifesto-section">
-    <p class="section-label">III — O Imperador Sol</p>
-    <p class="manifesto-body">Faz séculos. Talvez milênios. O suficiente para que a história vire mito e o mito vire religião. Ele era como Sócrates, como Marco Aurélio, como Alexandre — alguém de quem existem evidências demais para ignorar e lacunas de menos para compreender.</p>
-    <p class="manifesto-body">Dizem que ele veio de outro mundo. Que trouxe consigo a nata do pensamento humano — filosofia, arte, ciência, poesia. Que usou esse conhecimento para quebrar estruturas de poder e tornar-se poderoso. Que não era um santo. Que também não precisava ser.</p>
-    <p class="manifesto-body">Ele ensinou. Disseminou. Criou um efeito em cascata que o sistema nunca conseguiu conter por completo. E então foi derrotado — ou desapareceu. Ninguém sabe ao certo. Muitos preferem não saber.</p>
-  </div>
-
-  <div class="pullquote">
-    Ele escrevia. Muito. Em uma língua que ninguém mais falava — mas que alguns, chegando de longe, reconheciam imediatamente.
-  </div>
-
-  <div class="manifesto-section">
-    <p class="section-label">IV — O Diário</p>
-    <p class="manifesto-body">Alguns fragmentos sobreviveram. Por séculos, o sistema os ignorou — afinal, o que é perigoso num texto que ninguém lê? Mas os que chegam de outro tempo conseguem decifrar as palavras. E nelas encontram não apenas história: encontram instruções, confissões, perguntas sem resposta e respostas para perguntas que ainda não fizeram.</p>
-    <p class="manifesto-body">Encontrar as partes perdidas do Diário é encontrar o fio que atravessa tudo.</p>
-  </div>
-
-  <div class="divider"><div class="divider-line"></div><div class="divider-dot"></div><div class="divider-line"></div></div>
-
-  <div class="manifesto-section">
-    <p class="section-label">V — Os que Chegam</p>
-    <p class="manifesto-body">Eles não pedem para vir. Acordam em corpos que não são seus, em um mundo que não reconhecem, com memórias que não cabem nessa época. São anacronismos vivos — e por isso, são perigosos.</p>
-    <p class="manifesto-body">Enxergam a gaiola porque vieram de fora dela. Leem o Diário porque falam a língua do Imperador. E carregam, sem saber, fragmentos das filosofias, artes e culturas de um mundo que esse não se lembra mais.</p>
-    <p class="manifesto-body">Não são os primeiros. Antes deles, outros vieram — e foram caçados. Os que sobreviveram criaram uma rede de proteção mútua que, com o tempo, se tornou algo maior: a <em>Ordem do Sol</em>.</p>
-  </div>
-
-  <div class="manifesto-section">
-    <p class="section-label">VI — O Mosaico</p>
-    <p class="manifesto-body">A Ordem não é uma instituição. É um ecossistema — escolas que beberam da mesma fonte sem sempre saber disso. Algumas se reconhecem como irmãs. Outras são inimigas. Nenhuma tem a verdade completa. Nenhuma está completamente errada.</p>
-    <p class="manifesto-body">Ao redor delas, o mundo inteiro pulsa com facções, filosofias e formas de existir — neoplatonistas, tradições afro-brasileiras, taoístas, herdeiros da ciência, filhos da cultura pop, e diversas misturas diferentes entre elas. Cada uma é um argumento vivo. Cada uma tem seus acertos e suas sombras.</p>
-  </div>
-
-  <div class="pullquote">
-    Este não é um jogo sobre encontrar a resposta certa. É um jogo sobre aprender a fazer as perguntas — e sobre o que construímos quando não temos mais certeza de nada.
-  </div>
-
-  <div class="manifesto-section">
-    <p class="section-label">VII — A Intenção</p>
-    <p class="manifesto-body">Este cenário é uma arca. Uma cápsula do tempo. Um Voyager Golden Record das filosofias, artes e formas de pensar do nosso tempo — lançado para o futuro na forma de jogo.</p>
-    <p class="manifesto-body">Não há moral da história. Há ferramentas. Há espelhos. Há personagens que acreditam profundamente em coisas contraditórias entre si — e todos têm razões genuínas para acreditar.</p>
-    <p class="manifesto-body">O que os jogadores fazem com isso é o jogo.</p>
-  </div>
-
-  <div class="divider"><div class="divider-line"></div><div class="divider-dot"></div><div class="divider-line"></div></div>
-
-  <p class="manifesto-footer">Ordem do Sol · Documento Preliminar · Uso Interno</p>
+<div id="arco-wrap">
+  <svg viewBox="0 0 1000 64" preserveAspectRatio="none">
+    <path id="trilha" d="M 0 60 Q 500 -20 1000 60"></path>
+    <circle id="sol-disco" cx="0" cy="60" r="4"></circle>
+  </svg>
 </div>
+
+<header id="aurora">
+  <div class="marco">
+    <span class="eyebrow"> persona artística</span>
+    <h1 class="nome">SOL</h1>
+    <p class="tese">O Sol não busca a luz. Ele é luz.</p>
+    <p class="sub">Ator · Itapira, SP · Projeto Garagem &amp; Senac</p>
+  </div>
+</header>
+
+<section id="sobre">
+  <div class="marco">
+    <span class="eyebrow">Quem atravessa</span>
+    <h2 class="display">Sobre</h2>
+    <p>
+      Ator há dois anos, formado pelas aulas de Danilo Lopes no Projeto Garagem
+      e pelo curso técnico de teatro do Senac Itapira. Sol é a persona sob a qual
+      esse trabalho se apresenta, uma
+      máscara permanente que atravessa palco, escrita e presença pública.
+    </p>
+    <p>
+      Como o próprio ciclo solar, essa persona não busca estar "pronta": ela
+      amadurece de peça em peça, revelando novas fases sem perder o centro.
+    </p>
+    <div class="fases">
+      <span><b>Aurora</b>descoberta, aprendizado</span>
+      <span><b>Sol Pleno</b>presença, criação, palco</span>
+      <span><b>Poente</b>memória, transmissão</span>
+    </div>
+  </div>
+</section>
+
+<section id="pleno">
+  <div class="marco-largo">
+    <span class="eyebrow">Sol Pleno — em cena</span>
+    <h2 class="display">Trabalhos</h2>
+    <p class="legenda">Duas montagens em turnê, contadas pelo número de vezes que subiram ao palco.</p>
+
+    <div class="peca">
+      <div class="foto-placeholder">espaço reservado<br>para foto de cena</div>
+      <div>
+        <h3 class="titulo">Mambembe</h3>
+        <p class="autor">Arthur Azevedo</p>
+        <dl>
+          <dt>Direção</dt><dd>Danilo Lopes</dd>
+          <dt>Produção</dt><dd>Projeto Garagem</dd>
+          <dt>Apresentações</dt><dd>5</dd>
+          <dt>Local</dt><dd>Teatro Garagem</dd>
+        </dl>
+      </div>
+    </div>
+
+    <div class="peca">
+      <div class="foto-placeholder">espaço reservado<br>para foto de cena</div>
+      <div>
+        <h3 class="titulo">Tribobó City</h3>
+        <p class="autor">Maria Clara Machado</p>
+        <dl>
+          <dt>Direção</dt><dd>Aline Cezarone</dd>
+          <dt>Curso</dt><dd>Técnico de Teatro — Senac Itapira</dd>
+          <dt>Apresentações</dt><dd>10</dd>
+          <dt>Locais</dt><dd>Entre Elas · Centro POP Itapira · Sesi Itapira · Antônio Caio · ESO · Fatec · Julio Mesquita · Casa da Cultura de Itapira (3 datas)</dd>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="outros">
+  <div class="marco-largo">
+    <span class="eyebrow">Estrada afora</span>
+    <h2 class="display">Outros trabalhos</h2>
+    <div class="grade-outros">
+      <div class="card-outro"><span class="eyebrow">em breve</span>Espaço reservado para outro projeto ou apresentação.</div>
+      <div class="card-outro"><span class="eyebrow">em breve</span>Espaço reservado para um personagem.</div>
+      <div class="card-outro"><span class="eyebrow">em breve</span>Espaço reservado para uma apresentação menor.</div>
+    </div>
+    <a class="link-arquivo" href="#">↳ diário de pesquisa e estudos sobre teatro</a>
+  </div>
+</section>
+
+<footer id="poente">
+  <div class="marco">
+    <span class="eyebrow">Poente</span>
+    <h2 class="display">Contato</h2>
+    <p class="tese">Não representa decadência. Representa completude.</p>
+    <div class="contato">
+      <span>[seu e-mail]</span>
+      <span>[@seu instagram]</span>
+    </div>
+    <small>Sol — persona artística · Itapira, SP</small>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var path = document.getElementById('trilha');
+  var sun = document.getElementById('sol-disco');
+  var body = document.body;
+  var len = path.getTotalLength();
+
+  var palettes = [
+    {p:0,    c:'#241d16'}, // aurora
+    {p:0.35, c:'#2f271d'}, // sol pleno
+    {p:0.75, c:'#241d16'}, // poente inicia
+    {p:1,    c:'#14110f'}  // noite
+  ];
+
+  function lerp(a,b,t){ return a + (b-a)*t; }
+  function hexToRgb(h){ h=h.replace('#',''); return [parseInt(h.substr(0,2),16),parseInt(h.substr(2,2),16),parseInt(h.substr(4,2),16)]; }
+
+  function colorAt(t){
+    for(var i=0;i<palettes.length-1;i++){
+      if(t>=palettes[i].p && t<=palettes[i+1].p){
+        var localT = (t-palettes[i].p)/(palettes[i+1].p-palettes[i].p || 1);
+        var c1=hexToRgb(palettes[i].c), c2=hexToRgb(palettes[i+1].c);
+        var r=Math.round(lerp(c1[0],c2[0],localT));
+        var g=Math.round(lerp(c1[1],c2[1],localT));
+        var b=Math.round(lerp(c1[2],c2[2],localT));
+        return 'rgb('+r+','+g+','+b+')';
+      }
+    }
+    return palettes[palettes.length-1].c;
+  }
+
+  var ticking = false;
+  function update(){
+    var scrollTop = window.scrollY;
+    var docH = document.documentElement.scrollHeight - window.innerHeight;
+    var t = docH > 0 ? Math.min(Math.max(scrollTop/docH,0),1) : 0;
+
+    var pt = path.getPointAtLength(t*len);
+    sun.setAttribute('cx', pt.x);
+    sun.setAttribute('cy', pt.y);
+
+    if(!reduce){ body.style.backgroundColor = colorAt(t); }
+    ticking = false;
+  }
+
+  window.addEventListener('scroll', function(){
+    if(!ticking){ window.requestAnimationFrame(update); ticking = true; }
+  });
+  window.addEventListener('resize', function(){ len = path.getTotalLength(); update(); });
+  update();
+})();
+</script>
+
+</body>
+</html>
